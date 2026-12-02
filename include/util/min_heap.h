@@ -48,17 +48,24 @@ public:
     }
 
 
-    // Removes and returns the smallest element. Throws std::out_of_range if
-    // empty. O(log n).
     T pop() {
-        // TODO: save the root, move the last element to the root, shrink,
-        // sift down, return the saved root.
-        // Clue: check empty() first. With one element, there is no "last
-        // element" to move: just take it and pop_back().
-        // Clue: T result = std::move(data_[0]); then move the last element
-        // into slot 0 (moving avoids copying big strings).
-        throw std::out_of_range("MinHeap::pop not implemented");
+        if (empty()) throw std::out_of_range("MinHeap::pop on empty heap");
+        T result = std::move(data_.front());
+        if (size() > 1) data_.front() = std::move(data_.back());
+        data_.pop_back();
+
+        std::size_t index = 0;
+        while (index < data_.size() / 2) {
+            std::size_t child = 2 * index + 1;
+            const std::size_t right = child + 1;
+            if (right < size() && less_(data_[right], data_[child])) child = right;
+            if (!less_(data_[child], data_[index])) break;
+            std::swap(data_[index], data_[child]);
+            index = child;
+        }
+        return result;
     }
+
 
     std::size_t size() const noexcept { return data_.size(); }
     bool        empty() const noexcept { return data_.empty(); }
