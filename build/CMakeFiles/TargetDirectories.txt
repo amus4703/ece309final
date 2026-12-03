@@ -1,8 +1,0 @@
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/harness_core.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/miniharness.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/test_p2.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/test_loop.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/test_final.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/test.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/edit_cache.dir
-/mnt/c/Users/imayo/Documents/GitHub/ece309final/build/CMakeFiles/rebuild_cache.dir
