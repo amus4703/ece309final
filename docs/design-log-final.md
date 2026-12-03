@@ -40,6 +40,8 @@ For example, say A needs B and C, and both B and C need D. I can go through B fi
 | 1,000     |   0.131909       |   36.774539       |
 | 5,000     | 	0.130576        |   189.605838      |
 
+In my test, the linear scan got slower as I added more documents because it had to go through every document and split it into words again for each search. The index went straight to the lists of documents that contained the search words. Those lists stayed the same size in my test, so the index stayed around 0.13 ms per query. If I searched for words that showed up in more documents, the index would have more matches to go through and score.
+
 ## 6. Threat model
 
      what does it NOT? (Hint: python3 is on the allowlist.) -->
