@@ -2,7 +2,7 @@
 **Author:** <Ayoub Musa> · 
 **P2 code used:** <instructor reference> · 
 **P3 code used:** <instructor reference>
-**Tools used:** <Used ChatGPT to draft a reference for this design log, help explain the code, and assist with my ubuntu terminal. It also assisted with grammatical errors in my design log, generating graphs, and debugging my code.>
+**Tools used:** <Used ChatGPT to help explain the code, and assist with my ubuntu terminal. It also assisted with grammatical errors in my design log, generating graphs, and debugging my code.>
 
 ## 1. LRU cache: why get and put are O(1)
 
