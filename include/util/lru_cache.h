@@ -21,6 +21,7 @@
 #pragma once
 #include <cstddef>
 #include <functional>
+#include <memory>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -98,7 +99,6 @@ public:
         return true;
     }
 
-
     // Removes every entry. Stats are kept.
     void clear() {
         map_.clear();
@@ -145,12 +145,13 @@ private:
         else tail_ = node;
         head_ = node;
     }
-    
+
     void move_to_front(Node* node) noexcept {
         if (node == head_) return;
         unlink(node);
         push_front(node);
     }
+
     std::unordered_map<Key, Node*, Hash> map_;
     Node*       head_ = nullptr;
     Node*       tail_ = nullptr;

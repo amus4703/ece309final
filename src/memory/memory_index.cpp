@@ -1,6 +1,8 @@
-// src/memory/memory_index.cpp — YOU IMPLEMENT. Spec §4.3.
-
 #include "memory/memory_index.h"
+
+#include <algorithm>
+#include <utility>
+#include <vector>
 
 MemoryIndex::~MemoryIndex() { clear(); }
 
@@ -13,7 +15,6 @@ MemoryIndex::Node** MemoryIndex::link_to(std::uint64_t id) noexcept {
     return link;
 }
 
-
 bool MemoryIndex::insert(MemoryRecord rec) {
     Node** link = link_to(rec.id);
     if (*link != nullptr) return false;
@@ -22,7 +23,6 @@ bool MemoryIndex::insert(MemoryRecord rec) {
     ++count_;
     return true;
 }
-
 
 const MemoryRecord* MemoryIndex::find(std::uint64_t id) const {
     const Node* node = root_;
@@ -58,9 +58,9 @@ bool MemoryIndex::remove(std::uint64_t id) {
 
 std::size_t MemoryIndex::size() const noexcept { return count_; }
 
-std::size_t MemoryIndex::height() const {
+std::size_t MemoryIndex::height_of(const Node* node) {
     if (node == nullptr) return 0;
-    return 1 + std::max(heigh_of(no->left), height_of(node->right));
+    return 1 + std::max(height_of(node->left), height_of(node->right));
 }
 
 std::size_t MemoryIndex::height() const { return height_of(root_); }
